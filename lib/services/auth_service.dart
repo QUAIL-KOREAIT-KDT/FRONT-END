@@ -61,7 +61,7 @@ class AuthService {
 
       return authResponse;
     } on DioException catch (e) {
-      debugPrint('[AuthService] 로그인 실패: ${e.response?.data}');
+      debugPrint('[AuthService] 로그인 실패: status=${e.response?.statusCode}');
       throw _handleError(e);
     }
   }
@@ -91,7 +91,7 @@ class AuthService {
       await _apiService.dio.delete('/users/withdraw');
       debugPrint('[AuthService] 회원 탈퇴 완료');
     } on DioException catch (e) {
-      debugPrint('[AuthService] 회원 탈퇴 실패: ${e.response?.data}');
+      debugPrint('[AuthService] 회원 탈퇴 실패: status=${e.response?.statusCode}');
       throw _handleError(e);
     }
     await _apiService.clearAllTokens();
@@ -126,7 +126,7 @@ class AuthService {
 
       return authResponse;
     } on DioException catch (e) {
-      debugPrint('[AuthService] 개발용 로그인 실패: ${e.response?.data}');
+      debugPrint('[AuthService] 개발용 로그인 실패: status=${e.response?.statusCode}');
       throw _handleError(e);
     }
   }

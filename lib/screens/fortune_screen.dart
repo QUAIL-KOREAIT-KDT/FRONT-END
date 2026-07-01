@@ -467,13 +467,17 @@ class _FortuneScreenState extends State<FortuneScreen>
         });
         _resultAnimController.forward();
       }
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
         setState(() {
-          _fortuneResult = FortuneResponse.dummy();
-          _phase = FortunePhase.result;
+          _phase = FortunePhase.tapping;
         });
-        _resultAnimController.forward();
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('운세를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.')),
+        );
+        if (kDebugMode) {
+          debugPrint('[FortuneScreen] 운세 조회 실패: $e');
+        }
       }
     }
   }

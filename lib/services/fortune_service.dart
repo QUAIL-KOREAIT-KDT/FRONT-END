@@ -61,8 +61,8 @@ class FortuneService {
       debugPrint('[FortuneService] 운세 조회 성공');
       return FortuneResponse.fromJson(response.data);
     } on DioException catch (e) {
-      debugPrint('[FortuneService] 운세 조회 실패: ${e.response?.data}');
-      debugPrint('[FortuneService] 더미 데이터 사용');
+      debugPrint('[FortuneService] 운세 조회 실패: status=${e.response?.statusCode}');
+      debugPrint('[FortuneService] compatibility fallback dummy fortune');
       return FortuneResponse.dummy();
     }
   }

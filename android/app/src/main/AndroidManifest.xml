@@ -3,7 +3,7 @@
         android:label="팡팡팡"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
         
         <!-- 메인 액티비티 -->
         <activity

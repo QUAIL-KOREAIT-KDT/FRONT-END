@@ -109,7 +109,7 @@ class DiagnosisService {
       debugPrint('[DiagnosisService] 진단 성공');
       return DiagnosisResponse.fromJson(response.data);
     } on DioException catch (e) {
-      debugPrint('[DiagnosisService] 진단 실패: ${e.response?.data}');
+      debugPrint('[DiagnosisService] 진단 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }
@@ -145,7 +145,7 @@ class DiagnosisService {
       debugPrint('[DiagnosisService] 진단 성공 (웹)');
       return DiagnosisResponse.fromJson(response.data);
     } on DioException catch (e) {
-      debugPrint('[DiagnosisService] 진단 실패 (웹): ${e.response?.data}');
+      debugPrint('[DiagnosisService] 진단 실패 (웹): status=${e.response?.statusCode}');
       rethrow;
     }
   }

@@ -233,8 +233,8 @@ class DictionaryService {
       final List<dynamic> data = response.data;
       return data.map((json) => DictionaryResponse.fromJson(json)).toList();
     } on DioException catch (e) {
-      debugPrint('[DictionaryService] 도감 목록 조회 실패: ${e.response?.data}');
-      debugPrint('[DictionaryService] 더미 데이터 사용');
+      debugPrint('[DictionaryService] 도감 목록 조회 실패: status=${e.response?.statusCode}');
+      debugPrint('[DictionaryService] compatibility fallback dummy list');
       return DictionaryResponse.dummyList();
     }
   }

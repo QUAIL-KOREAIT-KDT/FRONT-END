@@ -145,6 +145,35 @@ class ApiService {
 
   Dio get dio => _dio;
 
+  bool isCompatibilityMiss(DioException error) {
+    final statusCode = error.response?.statusCode;
+    return statusCode == 404 || statusCode == 405 || statusCode == 501;
+  }
+
+  Future<Response<T>> getWithFallback<T>(
+    String primaryPath,
+    String fallbackPath, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      return await _dio.get<T>(
+        primaryPath,
+        queryParameters: queryParameters,
+      );
+    } on DioException catch (error) {
+      if (!isCompatibilityMiss(error)) {
+        rethrow;
+      }
+      debugPrint(
+        '[ApiService] compatibility fallback GET $primaryPath -> $fallbackPath',
+      );
+      return _dio.get<T>(
+        fallbackPath,
+        queryParameters: queryParameters,
+      );
+    }
+  }
+
   // ─── JWT (access) 토큰 ───
   Future<void> saveToken(String token) async {
     await _storage.write(key: 'jwt_token', value: token);

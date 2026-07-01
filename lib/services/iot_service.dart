@@ -17,7 +17,7 @@ class IotService {
         message: response.data['message'] ?? '',
       );
     } on DioException catch (e) {
-      debugPrint('[IotService] 접근 권한 확인 실패: ${e.response?.data}');
+      debugPrint('[IotService] 접근 권한 확인 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }
@@ -37,7 +37,7 @@ class IotService {
         devices: devices,
       );
     } on DioException catch (e) {
-      debugPrint('[IotService] 기기 목록 조회 실패: ${e.response?.data}');
+      debugPrint('[IotService] 기기 목록 조회 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }
@@ -57,7 +57,7 @@ class IotService {
         isOn: response.data['is_on'] ?? turnOn,
       );
     } on DioException catch (e) {
-      debugPrint('[IotService] 기기 제어 실패: ${e.response?.data}');
+      debugPrint('[IotService] 기기 제어 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }

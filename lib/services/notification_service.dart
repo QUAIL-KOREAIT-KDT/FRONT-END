@@ -49,7 +49,7 @@ class NotificationService {
       // 2. FCM 토큰 가져오기
       String? token = await _fcm.getToken();
       if (token != null) {
-        debugPrint('📱 FCM 토큰: ${token.substring(0, 20)}...');
+        debugPrint('[NotificationService] FCM token loaded');
         await _registerTokenToServer(token);
       }
 
@@ -87,6 +87,13 @@ class NotificationService {
   /// 서버에서 닉네임 로드
   Future<void> _loadNickname() async {
     try {
+      final apiService = ApiService();
+      final jwtToken = await apiService.getToken();
+      if (jwtToken == null) {
+        debugPrint('[NotificationService] nickname load skipped: no jwt');
+        return;
+      }
+
       final user = await _userService.getMe();
       _nickname = user.nickname;
       debugPrint('📛 닉네임 로드: $_nickname');

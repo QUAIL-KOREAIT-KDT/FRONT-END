@@ -68,15 +68,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       indoorHumidity: _selectedHumidity,
     );
 
-    if (success && mounted) {
+    if (!context.mounted) return;
+
+    if (success) {
       Navigator.pushReplacementNamed(context, AppRoutes.home);
-    } else if (mounted) {
+    } else {
       setState(() => _isSubmitting = false);
-      // 실패해도 일단 홈으로 이동 (더미 데이터 사용)
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('서버 연결 실패 - 나중에 다시 시도해주세요')),
       );
-      Navigator.pushReplacementNamed(context, AppRoutes.home);
     }
   }
 

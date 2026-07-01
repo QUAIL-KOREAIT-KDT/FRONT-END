@@ -163,7 +163,7 @@ class HomeService {
       debugPrint('[HomeService] 홈 정보 조회 성공');
       return HomeInfoResponse.fromJson(response.data);
     } on DioException catch (e) {
-      debugPrint('[HomeService] 홈 정보 조회 실패: ${e.response?.data}');
+      debugPrint('[HomeService] 홈 정보 조회 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }

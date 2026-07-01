@@ -31,11 +31,16 @@ class AuthProvider extends ChangeNotifier {
   }
 
   // ============================================================
-  // 개발 모드 설정 - PRODUCTION 빌드 시 자동으로 false
+  // 개발용 로그인은 명시적으로 ALLOW_DEV_LOGIN=true를 준 비프로덕션 빌드에서만 허용
+  // flutter run --dart-define=ALLOW_DEV_LOGIN=true → 개발용 로그인 우회
   // flutter build apk --dart-define=PRODUCTION=true → 실제 카카오 로그인
-  // flutter build apk (기본) → 개발용 로그인 우회
   // ============================================================
-  static bool get _devBypassKakaoLogin => !AppConstants.isProduction;
+  static const bool _allowDevLogin = bool.fromEnvironment(
+    'ALLOW_DEV_LOGIN',
+    defaultValue: false,
+  );
+  static bool get _devBypassKakaoLogin =>
+      !AppConstants.isProduction && _allowDevLogin;
   // ============================================================
 
   UserModel? get user => _user;
@@ -43,6 +48,14 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoggedIn => _isLoggedIn;
   bool get isNewUser => _isNewUser;
   static bool get isDevMode => _devBypassKakaoLogin;
+
+  Future<void> _registerFCMTokenIfAvailable() async {
+    try {
+      await NotificationService().registerFCMToken();
+    } catch (e) {
+      debugPrint('[AuthProvider] FCM token registration skipped: $e');
+    }
+  }
 
   // 카카오 로그인
   Future<bool> loginWithKakao() async {
@@ -67,7 +80,7 @@ class AuthProvider extends ChangeNotifier {
         _isNewUser = authResponse.isNewUser;
 
         // FCM 토큰 등록
-        await NotificationService().registerFCMToken();
+        await _registerFCMTokenIfAvailable();
 
         debugPrint(
             '[개발 모드] 로그인 완료 - userId: ${authResponse.userId}, isNewUser: $_isNewUser');
@@ -149,7 +162,7 @@ class AuthProvider extends ChangeNotifier {
       _isNewUser = authResponse.isNewUser;
 
       // FCM 토큰 등록
-      await NotificationService().registerFCMToken();
+      await _registerFCMTokenIfAvailable();
 
       debugPrint(
           '[AuthProvider] 로그인 완료 - userId: ${authResponse.userId}, isNewUser: $_isNewUser');

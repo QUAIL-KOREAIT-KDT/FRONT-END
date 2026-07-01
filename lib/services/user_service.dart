@@ -31,12 +31,12 @@ class UserResponse {
   factory UserResponse.fromJson(Map<String, dynamic> json) {
     return UserResponse(
       id: json['id'],
-      kakaoId: json['kakao_id'],
+      kakaoId: json['kakao_id'] ?? '',
       nickname: json['nickname'],
       windowDirection: json['window_direction'],
       underground: json['underground'],
       address: json['address'],
-      outputAddress: json['output_address'],
+      outputAddress: json['output_address'] ?? json['region_address'] ?? json['address'],
       indoorTemp: json['indoor_temp']?.toDouble(),
       indoorHumidity: json['indoor_humidity']?.toDouble(),
       createdAt: json['created_at'] != null
@@ -129,14 +129,15 @@ class UserService {
   /// 내 정보 조회
   Future<UserResponse> getMe() async {
     try {
-      final response = await _apiService.dio.get('/users/me');
+      final response = await _apiService.getWithFallback(
+        '/users/me-safe',
+        '/users/me',
+      );
       debugPrint('[UserService] 내 정보 조회 성공');
       return UserResponse.fromJson(response.data);
     } on DioException catch (e) {
-      debugPrint('[UserService] 내 정보 조회 실패: ${e.response?.data}');
-      // API 실패 시 더미 데이터 반환
-      debugPrint('[UserService] 더미 데이터 사용');
-      return UserResponse.dummy();
+      debugPrint('[UserService] 내 정보 조회 실패: status=${e.response?.statusCode}');
+      rethrow;
     }
   }
 
@@ -147,7 +148,7 @@ class UserService {
       debugPrint('[UserService] 온보딩 성공');
       return true;
     } on DioException catch (e) {
-      debugPrint('[UserService] 온보딩 실패: ${e.response?.data}');
+      debugPrint('[UserService] 온보딩 실패: status=${e.response?.statusCode}');
       return false;
     }
   }
@@ -159,7 +160,7 @@ class UserService {
       debugPrint('[UserService] 프로필 부분 수정 성공');
       return true;
     } on DioException catch (e) {
-      debugPrint('[UserService] 프로필 부분 수정 실패: ${e.response?.data}');
+      debugPrint('[UserService] 프로필 부분 수정 실패: status=${e.response?.statusCode}');
       return false;
     }
   }

@@ -148,7 +148,7 @@ class MyPageService {
       final List<dynamic> data = response.data;
       return data.map((e) => DiagnosisThumbnail.fromJson(e)).toList();
     } on DioException catch (e) {
-      debugPrint('[MyPageService] 진단 기록 목록 조회 실패: ${e.response?.data}');
+      debugPrint('[MyPageService] 진단 기록 목록 조회 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }
@@ -163,7 +163,7 @@ class MyPageService {
       debugPrint('[MyPageService] 진단 상세 조회 성공');
       return DiagnosisDetail.fromJson(response.data);
     } on DioException catch (e) {
-      debugPrint('[MyPageService] 진단 상세 조회 실패: ${e.response?.data}');
+      debugPrint('[MyPageService] 진단 상세 조회 실패: status=${e.response?.statusCode}');
       rethrow;
     }
   }
@@ -178,7 +178,7 @@ class MyPageService {
       debugPrint('[MyPageService] 진단 기록 삭제 성공');
       return true;
     } on DioException catch (e) {
-      debugPrint('[MyPageService] 진단 기록 삭제 실패: ${e.response?.data}');
+      debugPrint('[MyPageService] 진단 기록 삭제 실패: status=${e.response?.statusCode}');
       return false;
     }
   }
